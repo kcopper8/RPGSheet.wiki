@@ -51,35 +51,48 @@ Navigation Menu is a type that holds information about a single item in the Word
 
 Here's a basic example of adding a custom post type:
 
-add_action( 'init', 'create_post_type' );
-function create_post_type() {
-  register_post_type( 'acme_product',
-    array(
-      'labels' => array(
-        'name' => __( 'Products' ),
-        'singular_name' => __( 'Product' )
-      ),
-      'public' => true,
-      'has_archive' => true,
-    )
-  );
-}
-This creates a post type named Product identified as acme_product. The register_post_type() function receives two major arguments. The first one is labels which define the name of the post type in both plural and singular forms. The second one is public which is a predefined flag to show the post type on the administration screens and to make it show up in the site content itself, if it's queried for.
+    add_action( 'init', 'create_post_type' );
+    function create_post_type() {
+      register_post_type( 'acme_product',
+        array(
+          'labels' => array(
+            'name' => __( 'Products' ),
+            'singular_name' => __( 'Product' )
+          ),
+          'public' => true,
+          'has_archive' => true,
+        )
+      );
+    }
 
-There are many more arguments you can pass to the register_post_type() function, to do things like set up hierarchy (to behave like pages), show the new post type in searches, change the URLs of the new posts, and hide or show meta boxes in the post edit screen. These parameters are optional, and you can use them to configure your post type on a detailed level.
+> This creates a post type named Product identified as acme_product. The `register_post_type()` function receives two major arguments. The first one is labels which define the name of the post type in both plural and singular forms. The second one is public which is a predefined flag to show the post type on the administration screens and to make it show up in the site content itself, if it's queried for.
 
-A word about custom post types as a plugin
-In order to avoid breaking a site on theme switching, try to define custom post types as a plugin, or, better as a Must Use Plugins. This way you won't force users into using a certain theme.
+이것은 이름은 Product 이고 acme_product 라는 아이디를 가진 포스트타입을 만듭니다. `register_post_type()` 함수는 두개의 중요한 파라메터를 받습니다. 첫번째는 `labels` 인데, 포스트타입의 이름을 복수형과 단수형으로 받는 값입니다. 두번째는 `public` 인데, 관리자 화면에 포스트타입을 보여주고 그것을 사이트 컨텐츠 자체로 만드는 것으로 정의된 플래그입니다.
+The second one is public which is a predefined flag to show the post type on the administration screens and to make it show up in the site content itself, if it's queried for.
 
-Naming Best Practices
-While it is convenient to use a simple custom post type identifier like product which is consistent with the identifiers of the default post types (post, page, revision, attachment and nav_menu_item), it is better if you prefix your identifier with a short namespace that identifies your plugin, theme or website that implements the custom post type.
+> There are many more arguments you can pass to the register_post_type() function, to do things like set up hierarchy (to behave like pages), show the new post type in searches, change the URLs of the new posts, and hide or show meta boxes in the post edit screen. These parameters are optional, and you can use them to configure your post type on a detailed level.
 
-For example:
+`register_post_type()` 함수에 넘길 수 있는 파라메터는 더 많습니다, 페이지처럼 동작하도록 계층 구조로 하게 하는 것?, 검색할 때 새 포스트 타입을 보여주는 것, 새 포스트의 URL을 바꾸는 것, 그리고 포스트 수정 화면에 메타 박스를 보이거나 숨기는 것 등 이 있습니다. 이 파라메터들은 optional 이고, 포스트 타입을 좀더 디테일하게 설정할 때 사용할 수 있습니다.
 
-acme_product or aw_product for products post type used by a hypothetical ACMEWidgets.com website.
-eightfold_product or eft_product for products post type provided by a hypothetical EightFold theme.
-ai1m_product for products post type provided by a hypothetical All-in-One Merchant plugin.
-Without namespacing your custom post type identifier, other post types in your website will more likely conflict with custom post types defined in a theme you fall in love with later or a plugin you realize that you absolutely need to use. Or if you are developing custom post types or themes there is a much greater chance your plugin or theme will conflict with custom post types defined in other plugins or themes and/or custom post types defined in your prospective user's website. Namespacing your custom post type identifier will not guarantee against conflicts but will certainly minimize their likelihood.
+### A word about custom post types as a plugin
+> In order to avoid breaking a site on theme switching, try to define custom post types as a plugin, or, better as a Must Use Plugins. This way you won't force users into using a certain theme.
+
+테마가 스위칭 되었을 때 사이트가 부서지는 것을 막기 위해, 커스텀 포스트 타입을 플러그인으로 정의하는 것을 시도하세요. 혹은, Must use Plugin 으로 정의하는 게 더 좋을 겁니다. 이렇게 하면 당신은 사용자가 특정 테마를 사용하는 것을 강제하지 않게 됩니다.
+
+### Naming Best Practices
+> While it is convenient to use a simple custom post type identifier like product which is consistent with the identifiers of the default post types (post, page, revision, attachment and nav_menu_item), it is better if you prefix your identifier with a short namespace that identifies your plugin, theme or website that implements the custom post type.
+
+디폴트 포스트 타입(post, page, revision, attachment and nav_menu_item)과 유사하게 product 처럼 단순한 커스텀 타입 아이디를 사용하는 것이 간편하겠지만, 당신의 아이디에는 커스텀 포스트 타입을 구현한 당신의 플러그인이나 테마나 웹사이트의 짧은 네임스페이스를 prefix 로 붙이는 것이 더 좋습니다.
+
+
+> For example:
+> 
+> acme_product or aw_product for products post type used by a hypothetical ACMEWidgets.com website.
+> eightfold_product or eft_product for products post type provided by a hypothetical EightFold theme.
+> ai1m_product for products post type provided by a hypothetical All-in-One Merchant plugin.
+> Without namespacing your custom post type identifier, other post types in your website will more likely conflict with custom post types defined in a theme you fall in love with later or a plugin you realize that you absolutely need to use. Or if you are developing custom post types or themes there is a much greater chance your plugin or theme will conflict with custom post types defined in other plugins or themes and/or custom post types defined in your prospective user's website. Namespacing your custom post type identifier will not guarantee against conflicts but will certainly minimize their likelihood.
+
+
 
 Do pay close attention to not having your custom post type identifier exceed 20 characters though, as the post_type column in the database is currently a VARCHAR field of that length.
 
