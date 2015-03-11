@@ -86,21 +86,28 @@ The second one is public which is a predefined flag to show the post type on the
 
 
 > For example:
-> 
-> acme_product or aw_product for products post type used by a hypothetical ACMEWidgets.com website.
-> eightfold_product or eft_product for products post type provided by a hypothetical EightFold theme.
-> ai1m_product for products post type provided by a hypothetical All-in-One Merchant plugin.
+ 
+- acme_product or aw_product for products post type used by a hypothetical ACMEWidgets.com website.
+- ACMEWidgets.com 라는 가상의 웹사이트에서 product 포스트 타입을 제공한다면 acme_product 나 aw_product 를 씁니다.
+- eightfold_product or eft_product for products post type provided by a hypothetical EightFold theme.
+- EightFold 라는 가상의 테마에서 product 포스트 타입을 제공한다면 eightfold_product 나 eft_product 를 씁니다. 
+- ai1m_product for products post type provided by a hypothetical All-in-One Merchant plugin.
+- All-in-One Merchant 라는 가상의 플러그인에서 제공하는 product 포스트 타입이라면 ai1m_product 를 씁니다.
+
 > Without namespacing your custom post type identifier, other post types in your website will more likely conflict with custom post types defined in a theme you fall in love with later or a plugin you realize that you absolutely need to use. Or if you are developing custom post types or themes there is a much greater chance your plugin or theme will conflict with custom post types defined in other plugins or themes and/or custom post types defined in your prospective user's website. Namespacing your custom post type identifier will not guarantee against conflicts but will certainly minimize their likelihood.
 
+당신의 커스텀 포스트 타입 아이디에 네임스페이스를 사용하지 않으면, other post types in your website will more likely conflict with custom post types defined in a theme you fall in love with later or a plugin you realize that you absolutely need to use. 또는 당신이 플러그인이나 테마를 개발고 있는 중이라면 > 더 큰 기회가 있는데 > 당신의 플러그인이나 테마가 다른 플러그인이나 테마에서 정의한 커스텀 포스트 타입과 충돌할, 혹은/그리고 당신의 미래의 사용자의 웹사이트에서 정의한. 당신의 커스텀 포스트 타입 아이디에 네임스페이스를 붙이는 것은 충돌을 피할 것을 보장하지는 않지만, 그럴 가능성을 확실히 낮춥니다.
 
+> Do pay close attention to not having your custom post type identifier exceed 20 characters though, as the post_type column in the database is currently a VARCHAR field of that length.
 
-Do pay close attention to not having your custom post type identifier exceed 20 characters though, as the post_type column in the database is currently a VARCHAR field of that length.
+### Reserved Post Type Identifiers
+> Although the core development team has yet to make a final decision on this, it has been proposed on the wp-hackers mailing list that future core post type identifiers will be namespaced with wp_, i.e. if the core team decides to add an event post type then according to this suggestion they would use the wp_event identifier. Even though this has not been finalized, it will be a good idea to avoid any custom post types whose identifier begins with wp_.
+코어 개발자 팀은 아직 이것에 대한 최종 결정을 내리지 않았(렸?)지만, 그것은 이미 wp-hackers 메일링리스트에서 제안되었다 > 미래의 코어 포스트 타입 아이디는 wp_로 네임스페이스가 붙을 것라고. i.e. 만약 코어 팀이 이벤트 포스트 타입을 추가하기로 결정한다면 이 제안을 따라 그들은 wp_event 아이디를 사용할 것이다. 이것은 아직 완료되지 않았더라도 그것은 좋은 아이디어이다 > 커스텀 포스트 타입이 wp_ 로 시작하는 아이디를 피하는 것은.
 
-Reserved Post Type Identifiers
-Although the core development team has yet to make a final decision on this, it has been proposed on the wp-hackers mailing list that future core post type identifiers will be namespaced with wp_, i.e. if the core team decides to add an event post type then according to this suggestion they would use the wp_event identifier. Even though this has not been finalized, it will be a good idea to avoid any custom post types whose identifier begins with wp_.
+### Custom Post Type Screens
+> When a custom post type is created like in the example above, it gets a new top-level administration menu to create and manage posts of that new post type. New administration screens will be accessible from that menu, such as post edit screen where you will have a full post editor and everything that comes along with it according to what features you set that your custom post type should support by the supports argument of the register_post_type() function. You can customize the screens with several action and filter hooks, see this Custom Post Type Snippets post by Yoast for an explanation and code examples on how to change a custom post type overview screen.
 
-Custom Post Type Screens
-When a custom post type is created like in the example above, it gets a new top-level administration menu to create and manage posts of that new post type. New administration screens will be accessible from that menu, such as post edit screen where you will have a full post editor and everything that comes along with it according to what features you set that your custom post type should support by the supports argument of the register_post_type() function. You can customize the screens with several action and filter hooks, see this Custom Post Type Snippets post by Yoast for an explanation and code examples on how to change a custom post type overview screen.
+커스텀 포스트 타입이 위의 예제처럼 만들어지면, 그것은 새로운 최고 레벨 관리자 메뉴를 얻는다. > 새 타입의 포스트를 만들고 수정하는 만들고 수정하는. 새 관리자 화면이 그 메뉴로부터 접근 가능해지는데, 포스트 수정 화면 > 당신이 전체 포스트 에디터를 가질 그리고 모든 것은 ....
 
 URLs
 A custom post type will also get its own slug within the site URL structure. In the above example, a post of this product custom post type can be displayed at http://example.com/acme_product/%product_name% where acme_product is the slug of your custom post type and %product_name% is the slug of your particular product, so a permalink could be e.g. http://example.com/product/foobrozinator. You can see this permalink appear on the edit post screen for your custom post type, just like with default post types.
